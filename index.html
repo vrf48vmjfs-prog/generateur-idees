@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Idées pour gagner de l'argent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card hero-card">
+      <h1>💸 Générateur d'idées pour gagner de l'argent</h1>
+      <p>3 idées simples, adaptées aux jeunes. Clique pour recevoir ton plan rapide.</p>
+      <button class="action-btn" onclick="generate()">Trouver des idées</button>
+      <div id="output" class="output">Appuie sur le bouton pour recevoir 3 idées.</div>
+      <p class="hint">Plus tard, ajoute des filtres débutant / rapide / sans argent.</p>
+    </section>
+
+    <section class="card stats-card">
+      <h2>Pourquoi ça marche</h2>
+      <ul>
+        <li>Simple : un clic, une réponse instantanée.</li>
+        <li>Utile : idées concrètes pour gagner de l'argent rapidement.</li>
+        <li>Viral : facile à partager sur TikTok, Insta ou Snapchat.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Générateur d'idées. Ouvre le site, clique, partage.</p>
+  </footer>
+
+  <script>
+    function generate() {
+      const ideas = [
+        "Revendre des objets sur Vinted",
+        "Faire du montage vidéo pour TikTok",
+        "Créer une page TikTok et monétiser",
+        "Proposer des services sur Fiverr",
+        "Créer un mini site utile et le partager",
+        "Faire du dropshipping",
+        "Vendre des designs simples (Canva)",
+        "Lancer un compte Instagram de niche",
+        "Rédiger des descriptions produit pour des e-commerces",
+        "Vendre des photos ou visuels sur des banques d'images"
+      ];
+
+      let result = "";
+      const picks = new Set();
+      while (picks.size < 3) {
+        const random = ideas[Math.floor(Math.random() * ideas.length)];
+        picks.add(random);
+      }
+      picks.forEach(idea => {
+        result += `👉 ${idea}<br>`;
+      });
+
+      document.getElementById("output").innerHTML = result;
+    }
+  </script>
+</body>
+</html>
